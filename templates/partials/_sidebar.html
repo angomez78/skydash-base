@@ -1,0 +1,39 @@
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <ul class="nav">
+    {% for item in nav_items %}
+      {% if item.children is defined and item.children %}
+        {# Ítem con submenú desplegable #}
+        <li class="nav-item">
+          <a class="nav-link {% if request.url.path.startswith(item.url) %}active{% endif %}"
+             data-bs-toggle="collapse"
+             href="#nav-{{ loop.index }}"
+             aria-expanded="{% if request.url.path.startswith(item.url) %}true{% else %}false{% endif %}"
+             aria-controls="nav-{{ loop.index }}">
+            <i class="{{ item.icon }} menu-icon"></i>
+            <span class="menu-title">{{ item.label }}</span>
+            <i class="menu-arrow"></i>
+          </a>
+          <div class="collapse {% if request.url.path.startswith(item.url) %}show{% endif %}" id="nav-{{ loop.index }}">
+            <ul class="nav flex-column sub-menu">
+              {% for child in item.children %}
+                <li class="nav-item">
+                  <a class="nav-link {% if request.url.path == child.url %}active{% endif %}" href="{{ child.url }}">
+                    {{ child.label }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% else %}
+        {# Ítem simple sin submenú #}
+        <li class="nav-item">
+          <a class="nav-link {% if request.url.path == item.url %}active{% endif %}" href="{{ item.url }}">
+            <i class="{{ item.icon }} menu-icon"></i>
+            <span class="menu-title">{{ item.label }}</span>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>

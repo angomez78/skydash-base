@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{% block title %}{% endblock %} | Grupo Galilea</title>
+
+  <!-- Iconos y vendors base -->
+  <link rel="stylesheet" href="/static/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/static/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/static/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+
+  <!-- Estilo principal Skydash -->
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+
+  <link rel="shortcut icon" href="/static/images/favicon.png" />
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="container-scroller">
+
+    <!-- Navbar -->
+    {% include "partials/_navbar.html" %}
+
+    <div class="container-fluid page-body-wrapper">
+
+      <!-- Sidebar -->
+      {% include "partials/_sidebar.html" %}
+
+      <!-- Panel principal -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+
+          <!-- Breadcrumb -->
+          {% block breadcrumb %}{% endblock %}
+
+          <!-- Mensajes flash -->
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <!-- Contenido principal -->
+          {% block content %}{% endblock %}
+
+        </div>
+        <!-- content-wrapper ends -->
+
+        <!-- Footer -->
+        {% include "partials/_footer.html" %}
+
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+  <!-- container-scroller -->
+
+  <!-- Vendors JS base -->
+  <script src="/static/vendors/js/vendor.bundle.base.js"></script>
+
+  <!-- Scripts de plantilla -->
+  <script src="/static/js/off-canvas.js"></script>
+  <script src="/static/js/template.js"></script>
+  <script src="/static/js/settings.js"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

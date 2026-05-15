@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Iniciar sesión | Grupo Galilea</title>
+
+  <link rel="stylesheet" href="/static/vendors/feather/feather.css">
+  <link rel="stylesheet" href="/static/vendors/ti-icons/css/themify-icons.css">
+  <link rel="stylesheet" href="/static/vendors/css/vendor.bundle.base.css">
+  <link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="shortcut icon" href="/static/images/favicon.png" />
+</head>
+<body>
+  <div class="container-scroller">
+    <div class="container-fluid page-body-wrapper full-page-wrapper">
+      <div class="content-wrapper d-flex align-items-center auth px-0">
+        <div class="row w-100 mx-0">
+          <div class="col-lg-4 mx-auto">
+            <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+
+              <div class="brand-logo text-center mb-4">
+                <img src="/static/images/logo.svg" alt="Grupo Galilea">
+              </div>
+              <h4>Bienvenido</h4>
+              <h6 class="font-weight-light mb-4">Inicia sesión para continuar.</h6>
+
+              {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+              {% endif %}
+
+              <!-- Login con cuenta corporativa (Entra ID) -->
+              <div class="d-grid gap-2 mb-4">
+                <a href="/auth/login/azure" class="btn btn-primary btn-lg d-flex align-items-center justify-content-center gap-2">
+                  <i class="mdi mdi-microsoft me-2"></i>
+                  Entrar con cuenta corporativa
+                </a>
+              </div>
+
+              <div class="d-flex align-items-center mb-4">
+                <hr class="flex-grow-1">
+                <span class="px-3 text-muted small">o</span>
+                <hr class="flex-grow-1">
+              </div>
+
+              <!-- Login local -->
+              <form method="post" action="/auth/login/local" class="pt-1">
+                <div class="form-group mb-3">
+                  <input type="text"
+                         name="username"
+                         class="form-control form-control-lg"
+                         placeholder="Usuario"
+                         required
+                         autocomplete="username">
+                </div>
+                <div class="form-group mb-4">
+                  <input type="password"
+                         name="password"
+                         class="form-control form-control-lg"
+                         placeholder="Contraseña"
+                         required
+                         autocomplete="current-password">
+                </div>
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-outline-primary btn-lg font-weight-medium">
+                    Entrar con usuario local
+                  </button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/vendors/js/vendor.bundle.base.js"></script>
+  <script src="/static/js/off-canvas.js"></script>
+  <script src="/static/js/template.js"></script>
+</body>
+</html>
